@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>3D Model Controller</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { display: flex; height: 100vh; background: #0f0f0f; color: #eee; font-family: sans-serif; }
+    #canvas-container { flex: 1; }
+    #controls { width: 300px; background: #1a1a1a; padding: 16px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
+    textarea { width: 100%; background: #111; color: #eee; border: 1px solid #333; border-radius: 6px; padding: 8px; resize: vertical; }
+    button { background: #3b5bdb; color: #fff; border: none; border-radius: 6px; padding: 8px 14px; cursor: pointer; }
+    button:hover { background: #4c6ef5; }
+    #log { font-size: 12px; color: #aaa; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <div id="canvas-container"></div>
+  <div id="controls">
+    <h3>Agent Prompt</h3>
+    <textarea id="prompt" rows="4">Raise the arm 30 degrees then turn the elbow back 15 degrees</textarea>
+    <button onclick="sendPrompt()">Run Agent</button>
+    <hr style="border-color:#333"/>
+    <h4>Direct Controls</h4>
+    <button onclick="moveJoint('/arm/raise_arm', 20)">Raise Arm +20°</button>
+    <button onclick="moveJoint('/arm/turn_elbow', 30)">Elbow +30°</button>
+    <button onclick="moveJoint('/hand/turn_up', 15)">Hand Up +15°</button>
+    <hr style="border-color:#333"/>
+    <div id="log">— log —</div>
+  </div>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
